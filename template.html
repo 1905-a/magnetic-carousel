@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>磁性旋转木马 · 交互物理实验室</title><style>@STYLE</style></head>
+<body class="iso" data-theme="@THEME">
+<header><div class="wide bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><ellipse cx="20" cy="21" rx="17" ry="8" transform="rotate(-36 20 21)"/><ellipse cx="20" cy="21" rx="17" ry="8" transform="rotate(36 20 21)"/><circle cx="20" cy="21" r="3.3" fill="currentColor" stroke="none"/><circle cx="29" cy="9" r="3.6" fill="currentColor" stroke="var(--bg)" stroke-width="1.3"/></svg><h1>磁性旋转木马</h1><span class="tag">IYPT 2027 · 16</span></div>
+<nav aria-label="实验内容"><button data-tab="lab" class="on"><i data-i="cube"></i>模拟实验</button><button data-tab="records"><i data-i="list"></i>实验记录<small id="count">0</small></button><button data-tab="theory"><i data-i="book"></i>理论模型</button></nav>
+<div class="utilities"><button id="guideBtn" aria-label="实验指南"><i data-i="help"></i><span>实验指南</span></button><b></b><button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="sun"></i></button></div>
+</div></header>
+<main class="wide">
+<div id="lab" class="page">
+<div class="columns">
+<section class="bench card" id="bench">
+<div class="iso-plate">
+<div class="corners"><div class="figure-id"><b>FIG. 01</b><span>实验装置</span></div><div class="views"><div class="segment"><button data-view="0" class="on"><i data-i="cube"></i>立体</button><button data-view="1"><i data-i="top"></i>俯视</button></div><button id="enlarge" class="sq" title="放大装置" aria-label="放大装置"><i data-i="max"></i></button></div></div>
+<div class="stage" tabindex="0" role="group" aria-label="磁性旋转木马。空格暂停或播放，左右键逐步查看，上下键调节盘速。">@VIEWS</div>
+<div class="corners below"><button id="trail" aria-pressed="true"><i data-i="trail"></i>运动轨迹<span class="switch"></span></button><div id="phase" data-readout></div></div>
+</div>
+<div class="transport"><div class="player"><button class="main sq" id="play" title="暂停（空格）" aria-label="暂停"><i data-i="pause"></i></button><button id="step" class="sq" title="前进 0.01 s" aria-label="前进 0.01 秒"><i data-i="step"></i></button><button id="again" class="sq" title="从头播放" aria-label="从头播放"><i data-i="reset"></i></button></div>
+<div class="track"><output id="time">0.00</output><input type="range" id="scrub" min="0" max="6000" step="1" value="0" aria-label="回放进度"><span>6.00 s</span></div>
+<label class="rate"><select id="rate" aria-label="播放速度"><option value=".0625">1/16×</option><option value=".125">0.125×</option><option selected value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1.0×</option></select><i data-i="down"></i></label></div>
+<div class="legend"><span><b class="ball"></b>钢球 <small>2×</small></span><span><b class="n"></b>N 极</span><span><b class="s"></b>S 极</span><span><b class="sheet"></b>固定透明板</span><span class="caption">磁盘俯视逆时针转动</span></div>
+</section>
+<aside class="card controls">
+<div class="panelhead"><h2><i data-i="sliders"></i>实验参数</h2><button id="reset"><i data-i="reset"></i>重置</button></div>
+<div class="inputs">
+<div class="initial"><div class="label">初始条件</div><div class="segment modes"><button data-mode="rest">静止释放</button><button data-mode="forward">同向起动</button><button data-mode="reverse" class="on">反向起动</button></div></div>
+<div id="knobs"></div>
+<details id="advanced"><summary><span>高级参数</span><i data-i="down"></i></summary><div id="more"></div><p>动摩擦系数取静摩擦系数的一半。驱动力与转矩按基准球径和净空标定。</p></details>
+<button id="save" class="main"><i data-i="plus"></i>记录本次实验</button>
+</div></aside>
+</div>
+<div class="columns results">
+<section class="card plot"><div class="panelhead"><h2><i data-i="chart"></i>运动曲线</h2><div class="segment channels"><button class="on" data-channel="ratio">速比</button><button data-channel="w">自转</button><button data-channel="slip">滑速</button></div></div>
+<div class="plotlegend"><span id="quantity"></span><span id="refname">理想反向速比</span><button id="traceCsv"><i data-i="download"></i>导出 CSV</button></div>
+<div id="plot"><canvas id="chart" aria-label="六秒模拟曲线，点击定位至对应时刻"></canvas><div id="tip" hidden></div></div>
+</section>
+<section class="card live"><div class="panelhead"><h2><i data-i="pulse"></i>实时读数</h2><span id="liveState"></span></div>
+<div class="metrics"><div>球心公转 <small>rpm</small><output id="rpmVal"></output></div><div>公转速比 <small>Ωᵦ / Ω</small><output id="qVal"></output></div><div>钢球自转 <small>rad/s</small><output id="spinVal"></output></div><div>接触点滑速 <small>m/s</small><output id="slipVal"></output></div></div>
+</section></div>
+<div class="foot"><span>固定半径模型　 r = 83 mm　 /　 板厚 5 mm</span><span>示例参数，未经实物标定</span></div>
+</div>
+<section id="records" class="page subpage card" hidden>
+<div class="panelhead"><h2><i data-i="list"></i>实验记录</h2><button id="export" class="main"><i data-i="download"></i>导出汇总 CSV</button></div>
+<p id="recordNote">每次记录取 6 秒模拟的最后 1.5 秒平均值。数据保存在当前浏览器。</p>
+<div id="rows"></div>
+</section>
+<section id="theory" class="page subpage card" hidden>
+<div class="panelhead"><h2><i data-i="book"></i>理论模型</h2><button data-back>返回实验台 <i data-i="go"></i></button></div>
+<article>
+<h3>同一磁盘，为什么能向两个方向运动？</h3>
+<p>相邻磁极方向相反，所以磁盘每转一圈，局部磁场方向经历 N/2 个周期。钢球可以跟着磁场强度的峰值前进，也可能在磁力矩作用下自转，通过固定板上的接触摩擦向反方向滚动。</p>
+<div class="formula">q = Na / (2r)　　　 Ωᵦ / Ω = −q / (1 − q)</div>
+<p id="prediction"></p>
+<p>这里 N 为磁铁总数，a 为球半径，r 为轨道半径。上式要求 0 &lt; q &lt; 1、自转与局部场锁相且无滑动。它给出一种候选解，不决定起动后一定进入哪个状态。</p>
+<h3>平动与自转</h3>
+<p>设盘角速度为 Ω，正向沿盘运动。记 c = rΩ、k = N/(2r)，v 为球心切向速度，ω 为带符号自转角速度。φ 是钢球经历的场相位，δ 是场方向与随球转动的有效磁矩之间的相位差。</p>
+<div class="formula">φ̇ = k(c − v)　　 δ̇ = φ̇ − ω　　 T = T₀ sin δ<br>M v̇ = Fₚ sin(2φ) + kT + f − bv − dv|v|<br>I ω̇ = T + af − ℓω　　 I = 2Ma² / 5</div>
+<p>瞬时线性感应磁矩平行于外场，不能单独产生自转力矩。这里额外假设球有随球体取向变化的磁矩，T₀ 是它的峰值转矩。滑速 s = v + aω，滑动时摩擦反向，纯滚动时用静摩擦约束 s = 0。将基准磁转矩降到零，可以做对照实验。</p>
+<h3>参数与计算约定</h3>
+<p id="paramsNow"></p><p class="formula" id="bounds" style="font:inherit"></p>
+<p>基准半径 3 mm、净空 4 mm。若新半径为 a、净空为 h（均以 mm 代入），设体积倍率 V = (a/3)³，场倍率 B = exp[−k(h+a−7)/1000]。牵引力、额外磁吸载荷按 VB² 缩放，转矩按 VB 缩放。磁铁数通过波数和相位进入计算。此处忽略实际磁铁尺寸对基波振幅的影响。</p>
+<p>钢密度 7800 kg/m³，基准法向载荷 0.16 N。b = 0.0015 N s/m，d = 0.000017 kg/m，ℓ = 9 × 10⁻⁹ N m s。半隐式欧拉法与摩擦冲量联立，每步 0.05 ms，按 1 ms 采样。模型约束圆轨道，未求解径向失稳、离轨或竖直跳动，不能给出实物的换向阈值。</p>
+<h3>资料来源</h3><p><a href="https://iypt.org/iypt-2027-problems/" target="_blank" rel="noreferrer">IYPT 2027，第 16 题 Magnetic carousel ↗</a><br><a href="https://arxiv.org/abs/1601.01111" target="_blank" rel="noreferrer">Gissinger (2015). Wave-induced motion of magnetic spheres ↗</a><br><a href="https://doi.org/10.1016/j.jmmm.2018.12.073" target="_blank" rel="noreferrer">Chau 等 (2019). Reverse rotation of soft ferromagnetic ball in rotating magnetic field ↗</a></p></article>
+</section>
+</main>
+<dialog id="guide"><form method="dialog"><div class="panelhead"><h2>实验指南</h2><button class="sq" aria-label="关闭"><i data-i="close"></i></button></div>
+<article><h3>01　观察两种方向</h3><p>先用默认参数观察反向起动，再只改为同向起动。两种起动都设置在相应理论速度的 95% 附近，静止释放则从零速度开始。初值不保证最终方向。</p>
+<h3>02　做一次对照实验</h3><p>切回反向起动，在高级参数里把基准磁转矩降为零，比较末段速比。调整任一实验参数都会重新计算 6 秒运动。板下净空是磁铁顶面到透明板下表面的距离。</p>
+<h3>03　回放和记录</h3><p>拖动进度条或点击曲线定位。钢球按两倍半径显示，轨迹为过去 0.16 秒的球心投影。记录按钮保存整轮的统计结果，导出曲线可获得逐毫秒数据。画面自动循环，循环起点会恢复初值。</p>
+<p>键盘聚焦装置后，空格控制播放，左右键步进 0.01 s，上下键调整盘速。点击机座上的电源键也能暂停。点击旋钮可加速，按住 Shift 点击可减速。</p><button class="main">回到实验</button></article></form></dialog>
+<div id="toast" role="status"></div>
+<!-- Anatomy kit: @LICENSE -->
+<script type="module">@APP</script></body></html>
